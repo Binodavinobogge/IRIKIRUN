@@ -1,5 +1,25 @@
 {
-  "plugins": [
-    "expo-font"
-  ]
+  "expo": {
+    "name": "IrikiRun",
+    "slug": "irikirun",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "irikirun",
+    "userInterfaceStyle": "light",
+    "plugins": [
+      "expo-router",
+      "expo-sqlite"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#FFFFFF"
+      }
+    }
+  }
 }

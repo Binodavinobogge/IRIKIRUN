@@ -1,0 +1,17 @@
+
+> irikirun@1.0.0 typecheck
+> tsc --noEmit
+
+components/ui/Avatar.tsx(1,1): error TS2304: Cannot find name 'o'.
+components/ui/Badge.tsx(1,1): error TS2304: Cannot find name 'o'.
+components/ui/Button.tsx(1,1): error TS2304: Cannot find name 'o'.
+components/ui/Card.tsx(1,1): error TS2304: Cannot find name 'o'.
+components/ui/Chip.tsx(1,1): error TS2304: Cannot find name 'o'.
+components/ui/EmptyState.tsx(1,1): error TS2304: Cannot find name 'o'.
+components/ui/Input.tsx(1,1): error TS2304: Cannot find name 'o'.
+components/ui/Loader.tsx(1,1): error TS2304: Cannot find name 'o'.
+components/ui/MetricCard.tsx(1,1): error TS2304: Cannot find name 'o'.
+components/ui/ProgressRing.tsx(1,1): error TS2304: Cannot find name 'o'.
+components/ui/SectionTitle.tsx(1,1): error TS2304: Cannot find name 'o'.
+components/ui/Skeleton.tsx(1,1): error TS2304: Cannot find name 'o'.
+components/ui/Toast.tsx(1,1): error TS2304: Cannot find name 'o'.

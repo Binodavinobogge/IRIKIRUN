@@ -1,51 +1,86 @@
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import {
-  useFonts,
-  Quicksand_400Regular,
-  Quicksand_500Medium,
-  Quicksand_600SemiBold,
-  Quicksand_700Bold,
-} from "@expo-google-fonts/quicksand";
-import { ActivityIndicator, View } from "react-native";
 
-import { colors } from "@/theme";
+import { AuthBootstrap } from "../components/AuthBootstrap";
+import { useAuthStore } from "../stores/authStore";
+import { colors } from "../theme/tokens";
 
-export default function RootLayout() {
-  const [fontsLoaded] = useFonts({
-    Quicksand_400Regular,
-    Quicksand_500Medium,
-    Quicksand_600SemiBold,
-    Quicksand_700Bold,
-  });
+function RootNavigator() {
+  const status = useAuthStore((state) => state.status);
+  const role = useAuthStore((state) => state.role);
 
-  if (!fontsLoaded) {
-    return (
-      <View
-        style={{
-          flex: 1,
-          alignItems: "center",
-          justifyContent: "center",
-          backgroundColor: colors.background,
-        }}
-      >
-        <ActivityIndicator color={colors.primary} />
-      </View>
-    );
-  }
+  const isAuthenticated = status === "authenticated";
+  const isAthlete =
+    isAuthenticated && role === "athlete";
+  const isAdmin =
+    isAuthenticated && role === "admin";
 
   return (
     <>
-      <StatusBar style="dark" />
+      <StatusBar
+        style="light"
+        backgroundColor={colors.background}
+        translucent={false}
+      />
+
       <Stack
         screenOptions={{
           headerShown: false,
           animation: "fade",
+          animationDuration: 250,
           contentStyle: {
             backgroundColor: colors.background,
           },
         }}
-      />
+      >
+        <Stack.Screen
+          name="index"
+          options={{
+            animation: "fade",
+            gestureEnabled: false,
+          }}
+        />
+
+        <Stack.Protected
+          guard={status === "unauthenticated"}
+        >
+          <Stack.Screen
+            name="(auth)"
+            options={{
+              animation: "fade",
+              gestureEnabled: false,
+            }}
+          />
+        </Stack.Protected>
+
+        <Stack.Protected guard={isAthlete}>
+          <Stack.Screen
+            name="(athlete)"
+            options={{
+              animation: "fade",
+              gestureEnabled: false,
+            }}
+          />
+        </Stack.Protected>
+
+        <Stack.Protected guard={isAdmin}>
+          <Stack.Screen
+            name="(admin)"
+            options={{
+              animation: "fade",
+              gestureEnabled: false,
+            }}
+          />
+        </Stack.Protected>
+      </Stack>
     </>
+  );
+}
+
+export default function RootLayout() {
+  return (
+    <AuthBootstrap>
+      <RootNavigator />
+    </AuthBootstrap>
   );
 }
